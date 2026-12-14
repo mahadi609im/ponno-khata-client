@@ -15,6 +15,7 @@ export const useCategories = shopId => {
     },
 
     enabled: !!shopId,
+    placeholderData: previousData => previousData,
   });
 };
 

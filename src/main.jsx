@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router/dom';
-import { QueryClient } from '@tanstack/react-query';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister';
 
@@ -9,25 +9,25 @@ import './index.css';
 import router from './router/router';
 import { ContextProvider } from './Context/ContextProvider';
 
-const ONE_DAY = 1000 * 60 * 60 * 24;
-
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       staleTime: 1000 * 60 * 5, // data is fresh for 5 minutes
-      gcTime: ONE_DAY, // must be >= maxAge below
+      gcTime: 1000 * 60 * 60 * 24,
+      refetchOnWindowFocus: false,
+      retry: 1,
+      networkMode: 'online',
     },
   },
 });
 
 const persister = createAsyncStoragePersister({
   storage: window.localStorage,
-  key: 'ponno-khata-cache',
-  throttleTime: 5000, // NEW: save at most once every 5 seconds
+  key: 'ponno-khata-cache-v3',
+  throttleTime: 1000,
 });
 
-// NEW: save only the main data, not duplicate product lists
-const PERSISTED_KEYS = ['grouped-products', 'categories'];
+const PERSISTED_QUERY_KEYS = new Set(['grouped-products', 'categories']);
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -35,13 +35,12 @@ createRoot(document.getElementById('root')).render(
       client={queryClient}
       persistOptions={{
         persister,
-        maxAge: ONE_DAY,
-        buster: 'v2', // NEW: clears the old big cache for all users
+        maxAge: 1000 * 60 * 60 * 24,
+        buster: 'v3',
         dehydrateOptions: {
-          // NEW: filter what goes into localStorage
           shouldDehydrateQuery: query =>
             query.state.status === 'success' &&
-            PERSISTED_KEYS.includes(query.queryKey[0]),
+            PERSISTED_QUERY_KEYS.has(query.queryKey[0]),
         },
       }}
     >

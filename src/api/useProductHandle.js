@@ -17,6 +17,7 @@ export const useProductsByCategory = categoryId => {
     },
 
     enabled: !!categoryId,
+    placeholderData: previousData => previousData,
   });
 };
 
@@ -34,6 +35,7 @@ export const useProductsByShop = shopId => {
     },
 
     enabled: !!shopId,
+    placeholderData: previousData => previousData,
   });
 };
 
@@ -204,6 +206,7 @@ export const useGroupedProducts = shopId => {
     },
 
     enabled: !!shopId,
+    placeholderData: previousData => previousData,
   });
 };
 

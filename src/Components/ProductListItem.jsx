@@ -88,6 +88,11 @@ const ProductListItem = ({ product }) => {
               <img
                 src={product.image}
                 alt={product.name}
+                loading="lazy"
+                decoding="async"
+                fetchPriority="low"
+                width="56"
+                height="56"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
             ) : (

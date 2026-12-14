@@ -15,7 +15,7 @@ const AllProducts = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState('grid');
 
-  if (groupedProductsLoading) {
+  if (groupedProductsLoading && groupedProducts.length === 0) {
     return (
       <div className="w-full h-64 flex items-center justify-center">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-(--color-primary)"></div>
