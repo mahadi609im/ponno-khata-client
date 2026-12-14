@@ -1,4 +1,4 @@
-import { Search, LayoutGrid, List } from 'lucide-react';
+import { Search, LayoutGrid, List, X } from 'lucide-react';
 
 const ProductToolbar = ({
   searchQuery,
@@ -32,8 +32,19 @@ const ProductToolbar = ({
             placeholder="Search by name or category..."
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
-            className="w-full lg:w-52 pl-9 pr-3 py-2 lg:py-1.5 bg-(--color-base-200)/50 border border-(--color-border-light) rounded-xl text-xs text-(--color-base-content) outline-none focus:border-(--color-primary) transition-all shadow-inner"
+            className="w-full lg:w-52 pl-9 pr-8 py-2 lg:py-1.5 bg-(--color-base-200)/50 border border-(--color-border-light) rounded-xl text-xs text-(--color-base-content) outline-none focus:border-(--color-primary) transition-all shadow-inner"
           />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              aria-label="Clear search"
+              title="Clear search"
+              className="absolute inset-y-0 right-2 flex items-center justify-center p-1 text-(--color-text-muted) hover:text-(--color-base-content) transition-colors cursor-pointer"
+            >
+              <X size={14} strokeWidth={1.8} />
+            </button>
+          )}
         </div>
 
         {/* Divider */}
