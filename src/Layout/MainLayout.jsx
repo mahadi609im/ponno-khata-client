@@ -102,7 +102,7 @@ const MainLayout = () => {
               className={`mx-3 mb-3 flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-semibold transition-colors ${location.pathname === '/hisab-khata' ? 'bg-(--color-primary)/10 text-(--color-primary)' : 'text-(--color-base-content) hover:bg-(--color-base-300)'}`}
             >
               <BookOpen size={18} />
-              <span>হিসাব খাতা</span>
+              <span>Business Ledger</span>
             </Link>
           </div>
         </aside>
