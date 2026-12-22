@@ -11,7 +11,7 @@ export const useBusinessLedger = (shopId, month) => {
       });
       return data;
     },
-    enabled: !!shopId && !!month,
+    enabled: !!shopId,
     placeholderData: previousData => previousData,
   });
 };
