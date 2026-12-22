@@ -2,7 +2,7 @@ import { useState, useContext } from 'react';
 import { Outlet, useLocation, Link, useNavigate } from 'react-router';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MdOutlineFirstPage, MdLastPage } from 'react-icons/md';
-import { Sun, Moon, LogOut } from 'lucide-react';
+import { Sun, Moon, LogOut, BookOpen } from 'lucide-react';
 import Cateogries from '../Components/Categories';
 import AddProductModal from '../Components/AddProductModal'; // ১. মডাল ইম্পোর্ট
 import { Context } from '../Context/ContextProvider';
@@ -90,11 +90,21 @@ const MainLayout = () => {
             isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
           } md:translate-x-0 absolute md:relative z-20 w-80 h-full bg-(--color-base-200)/90 backdrop-blur-3xl border-r border-(--color-border-light) p-2 gap-4 overflow-y-auto transition-transform duration-300 ease-in-out`}
         >
-          <Cateogries
-            setIsSidebarOpen={setIsSidebarOpen}
-            activeCategory={activeCategory}
-            setActiveCategory={setActiveCategory}
-          />
+          <div className="flex h-full flex-col">
+            <Cateogries
+              setIsSidebarOpen={setIsSidebarOpen}
+              activeCategory={activeCategory}
+              setActiveCategory={setActiveCategory}
+            />
+            <Link
+              to="/hisab-khata"
+              onClick={() => window.innerWidth < 768 && setIsSidebarOpen(false)}
+              className={`mx-3 mb-3 flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-semibold transition-colors ${location.pathname === '/hisab-khata' ? 'bg-(--color-primary)/10 text-(--color-primary)' : 'text-(--color-base-content) hover:bg-(--color-base-300)'}`}
+            >
+              <BookOpen size={18} />
+              <span>হিসাব খাতা</span>
+            </Link>
+          </div>
         </aside>
 
         {/* Content Area */}

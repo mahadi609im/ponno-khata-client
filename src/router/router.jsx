@@ -7,6 +7,7 @@ import PrivateRoute from '../Private/PrivateRoute';
 import PublicRoute from '../Private/PublicRoute';
 import NotFound from '../Components/NotFound';
 import RegisterPage from '../Pages/RegisterPage';
+import BusinessLedgerPage from '../Pages/BusinessLedgerPage';
 
 const router = createBrowserRouter([
   {
@@ -20,6 +21,10 @@ const router = createBrowserRouter([
       {
         index: true,
         element: <HomePage></HomePage>,
+      },
+      {
+        path: 'hisab-khata',
+        element: <BusinessLedgerPage />,
       },
     ],
   },
