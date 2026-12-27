@@ -14,6 +14,7 @@ import {
   Minus,
   Layers,
 } from 'lucide-react';
+import { optimizeImageUrl } from '../optimizeImage';
 
 const ProductDetailsModal = ({
   isOpen,
@@ -92,7 +93,7 @@ const ProductDetailsModal = ({
                   style={{ backgroundImage: `url(${currentProduct.image})` }}
                 />
                 <img
-                  src={currentProduct.image}
+                  src={optimizeImageUrl(currentProduct.image, 1200)}
                   alt={currentProduct.name}
                   className="relative z-10 w-full h-full object-contain drop-shadow-md"
                 />

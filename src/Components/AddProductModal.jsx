@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useCreateProduct } from '../api/useProductHandle';
 import AccessKeyModal from './AccessKeyModal';
+import { optimizeImage } from '../optimizeImage';
 
 const AddProductModal = ({
   isOpen,
@@ -78,7 +79,8 @@ const AddProductModal = ({
       formData.append('note', form.note.value);
 
       if (imageFile) {
-        formData.append('image', imageFile);
+        const optimizedImage = await optimizeImage(imageFile);
+        formData.append('image', optimizedImage);
       }
 
       await createProduct(formData);

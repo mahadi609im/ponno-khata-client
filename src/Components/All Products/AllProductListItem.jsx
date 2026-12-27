@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Package } from 'lucide-react';
 import ProductDetailsModal from '../ProductDetailsModal';
+import { optimizeImageUrl } from '../../optimizeImage';
 
 const AllProductListItem = ({ product }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -24,8 +25,12 @@ const AllProductListItem = ({ product }) => {
           <div className="w-14 h-14 bg-(--color-base-300)/50 rounded-xl overflow-hidden shrink-0 relative flex items-center justify-center">
             {product.image || product.img ? (
               <img
-                src={product.image || product.img}
+                src={optimizeImageUrl(product.image || product.img, 160)}
                 alt={product.name}
+                loading="lazy"
+                decoding="async"
+                width="56"
+                height="56"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
             ) : (

@@ -4,6 +4,7 @@ import { useDeleteProduct, useUpdateProduct } from '../api/useProductHandle';
 import { Context } from '../Context/ContextProvider';
 import AccessKeyModal from './AccessKeyModal';
 import ProductDetailsModal from './ProductDetailsModal';
+import { optimizeImageUrl } from '../optimizeImage';
 
 const ProductCard = ({ product }) => {
   const { mutateAsync: deleteProduct } = useDeleteProduct();
@@ -97,7 +98,7 @@ const ProductCard = ({ product }) => {
 
             {product.image ? (
               <img
-                src={product.image}
+                src={optimizeImageUrl(product.image, 480)}
                 alt={product.name}
                 loading="lazy"
                 decoding="async"

@@ -4,6 +4,7 @@ import { useDeleteProduct, useUpdateProduct } from '../api/useProductHandle';
 import { Context } from '../Context/ContextProvider';
 import AccessKeyModal from './AccessKeyModal';
 import ProductDetailsModal from './ProductDetailsModal';
+import { optimizeImageUrl } from '../optimizeImage';
 
 const ProductListItem = ({ product }) => {
   const { mutateAsync: deleteProduct } = useDeleteProduct();
@@ -86,7 +87,7 @@ const ProductListItem = ({ product }) => {
           <div className="w-14 h-14 bg-(--color-base-300)/50 rounded-xl overflow-hidden shrink-0 relative flex items-center justify-center">
             {product.image ? (
               <img
-                src={product.image}
+                src={optimizeImageUrl(product.image, 160)}
                 alt={product.name}
                 loading="lazy"
                 decoding="async"

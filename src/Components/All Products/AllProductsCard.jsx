@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Package } from 'lucide-react';
 import ProductDetailsModal from '../ProductDetailsModal';
+import { optimizeImageUrl } from '../../optimizeImage';
 
 const AllProductCard = ({ product }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -36,7 +37,7 @@ const AllProductCard = ({ product }) => {
 
             {product.image ? (
               <img
-                src={product.image}
+                src={optimizeImageUrl(product.image, 480)}
                 alt={product.name}
                 loading="lazy"
                 decoding="async"
