@@ -22,6 +22,7 @@ const ProductDetailsModal = ({
   product,
   onDeleteClick,
   onSaveEdit,
+  canManage = false,
 }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [currentProduct, setCurrentProduct] = useState(product);
@@ -280,13 +281,15 @@ const ProductDetailsModal = ({
                         &quot;{currentProduct.note}&quot;
                       </p>
                     ) : (
-                      <button
-                        onClick={() => setIsEditing(true)}
-                        className="text-[11px] text-(--color-text-muted) hover:text-(--color-primary) flex items-center gap-1 transition-colors cursor-pointer pt-0.5"
-                      >
-                        <PlusCircle size={12} /> No note added. Click to write
-                        one.
-                      </button>
+                      canManage && (
+                        <button
+                          onClick={() => setIsEditing(true)}
+                          className="text-[11px] text-(--color-text-muted) hover:text-(--color-primary) flex items-center gap-1 transition-colors cursor-pointer pt-0.5"
+                        >
+                          <PlusCircle size={12} /> No note added. Click to write
+                          one.
+                        </button>
+                      )
                     )}
                   </div>
                 </div>
@@ -312,25 +315,25 @@ const ProductDetailsModal = ({
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between pt-2 border-t border-(--color-border-light)">
-                  <button
-                    onClick={() => {
-                      if (onDeleteClick) onDeleteClick();
-                    }}
-                    className="px-3 h-8 text-xs font-semibold text-red-500 hover:bg-red-500/10 rounded-lg transition-colors cursor-pointer flex items-center gap-1"
-                  >
-                    <Trash2 size={13} />
-                    Delete
-                  </button>
+                {canManage && (
+                  <div className="flex items-center justify-between pt-2 border-t border-(--color-border-light)">
+                    <button
+                      onClick={() => onDeleteClick?.()}
+                      className="px-3 h-8 text-xs font-semibold text-red-500 hover:bg-red-500/10 rounded-lg transition-colors cursor-pointer flex items-center gap-1"
+                    >
+                      <Trash2 size={13} />
+                      Delete
+                    </button>
 
-                  <button
-                    onClick={() => setIsEditing(true)}
-                    className="px-3.5 h-8 text-xs font-semibold bg-(--color-base-200) hover:bg-(--color-base-300) text-(--color-base-content) rounded-lg transition-all cursor-pointer flex items-center gap-1 shadow-2xs"
-                  >
-                    <Edit3 size={13} />
-                    Edit Product
-                  </button>
-                </div>
+                    <button
+                      onClick={() => setIsEditing(true)}
+                      className="px-3.5 h-8 text-xs font-semibold bg-(--color-base-200) hover:bg-(--color-base-300) text-(--color-base-content) rounded-lg transition-all cursor-pointer flex items-center gap-1 shadow-2xs"
+                    >
+                      <Edit3 size={13} />
+                      Edit Product
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </div>

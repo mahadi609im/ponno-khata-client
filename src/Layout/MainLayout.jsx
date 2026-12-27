@@ -11,6 +11,7 @@ const MainLayout = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isManageMode, setIsManageMode] = useState(false);
   const [isProductModalOpen, setIsProductModalOpen] = useState(false); // ২. মডালের স্টেট
 
   // Context থেকে প্রয়োজনীয় ডেটা ও ফাংশনগুলো রিসিভ করা
@@ -28,6 +29,11 @@ const MainLayout = () => {
   } = useContext(Context);
 
   const isDarkMode = theme === 'dark';
+
+  const handleSidebarCategorySelect = categoryId => {
+    setActiveCategory(categoryId);
+    setIsManageMode(false);
+  };
 
   const handleLogout = () => {
     localStorage.removeItem('shop');
@@ -94,7 +100,7 @@ const MainLayout = () => {
             <Cateogries
               setIsSidebarOpen={setIsSidebarOpen}
               activeCategory={activeCategory}
-              setActiveCategory={setActiveCategory}
+              setActiveCategory={handleSidebarCategorySelect}
             />
           </div>
         </aside>
@@ -112,6 +118,8 @@ const MainLayout = () => {
               <Outlet
                 context={{
                   activeCategory,
+                  isManageMode,
+                  setIsManageMode,
                   setActiveCategory,
                   shop,
                   categories,

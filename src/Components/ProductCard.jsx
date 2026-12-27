@@ -6,7 +6,7 @@ import AccessKeyModal from './AccessKeyModal';
 import ProductDetailsModal from './ProductDetailsModal';
 import { optimizeImageUrl } from '../optimizeImage';
 
-const ProductCard = ({ product }) => {
+const ProductCard = ({ product, canManage = false }) => {
   const { mutateAsync: deleteProduct } = useDeleteProduct();
   const { mutateAsync: updateProduct } = useUpdateProduct();
   const { shop } = useContext(Context);
@@ -150,8 +150,9 @@ const ProductCard = ({ product }) => {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         product={product}
-        onDeleteClick={handleDeleteClickFromModal}
-        onSaveEdit={handleEditClickFromModal}
+        canManage={canManage}
+        onDeleteClick={canManage ? handleDeleteClickFromModal : undefined}
+        onSaveEdit={canManage ? handleEditClickFromModal : undefined}
       />
 
       <AccessKeyModal

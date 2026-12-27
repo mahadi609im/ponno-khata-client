@@ -10,6 +10,7 @@ const AllProducts = () => {
     groupedProductsLoading,
     setIsProductModalOpen,
     setActiveCategory,
+    setIsManageMode,
   } = context;
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -60,7 +61,10 @@ const AllProducts = () => {
             key={item.category._id}
             item={item}
             viewMode={viewMode}
-            onManage={catId => setActiveCategory && setActiveCategory(catId)}
+            onManage={catId => {
+              setActiveCategory?.(catId);
+              setIsManageMode?.(true);
+            }}
           />
         ))
       ) : (

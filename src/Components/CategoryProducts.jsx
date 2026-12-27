@@ -9,6 +9,7 @@ const CategoryProducts = () => {
   const context = useOutletContext() || {};
   const {
     activeCategory,
+    isManageMode,
     categories = [],
     categoriesLoading,
     setIsProductModalOpen,
@@ -130,13 +131,13 @@ const CategoryProducts = () => {
         viewMode === 'grid' ? (
           <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {filteredProducts.map(product => (
-              <ProductCard key={product._id} product={product} />
+              <ProductCard key={product._id} product={product} canManage={isManageMode} />
             ))}
           </div>
         ) : (
           <div className="flex flex-col gap-2.5">
             {filteredProducts.map(product => (
-              <ProductListItem key={product._id} product={product} />
+              <ProductListItem key={product._id} product={product} canManage={isManageMode} />
             ))}
           </div>
         )
